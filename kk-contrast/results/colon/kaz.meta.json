@@ -1,0 +1,45 @@
+{
+  "repo": "Nurlykhan/kazembed-v5",
+  "revision": "5c701d72143a00979b450aeef2c63b93fa1811d4",
+  "sha256": {
+    "config.json": "b34e08355d6f98746b6a060e1d4eec19fac5021a1326e45f6d9c9afa9ef0b0bd",
+    "tokenizer_config.json": "327452a6338719a2e54cd1a90a12481faa668156099377a9f4a7e8c4617a5adf",
+    "tokenizer.json": "883b037111086fd4dfebbbc9b7cee11e1517b5e0c0514879478661440f137085",
+    "special_tokens_map.json": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+    "model.safetensors": "0579b07073d7da806177eaa5abe6a3be9fdb94d1c1a620313bc78ddeab247e34"
+  },
+  "torch": "2.5.1",
+  "transformers": "4.57.6",
+  "numpy": "1.26.4",
+  "python": "3.12.16",
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "device": "mps",
+  "dtype": "torch.float32",
+  "attention": "eager",
+  "tokenizer": "XLMRobertaTokenizerFast",
+  "model": "XLMRobertaModel",
+  "unused": [],
+  "max_length": 24,
+  "tokens": 65608,
+  "inputs": 3504,
+  "forms": [
+    "1100",
+    "0110",
+    "0000",
+    "1111",
+    "1000",
+    "0010",
+    "0100",
+    "1101"
+  ],
+  "batch": 32,
+  "inputs_sha256": "7e90d8d1bf6ab2af066333b9f69028590a68be8b937ad8e1207367e9fbf16ced",
+  "sources": {
+    "colon.py": "508ec69e807439d7f13d4b63ad937cc0b3b56cb36cba8da3c65970c83642f1f4",
+    "COLON.md": "f7730eee43f620242026f70c5d06e5fc354ad248781f5eab996c26542be60699",
+    "external.tsv": "680f26cabcbfc6e9efbc04fba8a94c9f6ec076405e72699e2bc0637f16b2a7d9",
+    "punctuation.py": "1ef3f044f230ac760d5e10205e2bee1e96f5d723ee85cfd5ccabc988b9fce452",
+    "stimuli.py": "c5f8c8e3954f15d4425113200119c56d568f106d9460e0371fa4be128cdd8946",
+    "measure.py": "6f7cfce80bea0f6a8c581c470e774afaccf67ffc0d31951aa4cede81c79f329c"
+  }
+}

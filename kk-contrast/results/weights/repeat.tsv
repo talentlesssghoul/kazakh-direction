@@ -1,0 +1,5 @@
+model	mask	max_abs	base_changes	reverse_changes	move_changes	balanced_changes
+base	1111	4.943e-07	0	0	0	0
+base	0000	5.228e-07	0	0	0	0
+kaz	1111	1.7512e-06	0	0	0	0
+kaz	0000	1.5059e-06	0	0	0	0

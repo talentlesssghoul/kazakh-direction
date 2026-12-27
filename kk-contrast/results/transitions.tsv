@@ -1,0 +1,9 @@
+model	method	queries	before	after	improved	harmed
+e5	reverse	256	130	126	54	58
+e5	four	256	130	182	90	38
+large	reverse	256	170	256	86	0
+large	four	256	170	256	86	0
+qwen	reverse	256	119	132	51	38
+qwen	four	256	119	196	102	25
+bge	reverse	256	256	256	0	0
+bge	four	256	256	256	0	0

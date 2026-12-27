@@ -1,0 +1,35 @@
+{
+  "repo": "intfloat/multilingual-e5-large-instruct",
+  "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+  "sha256": {
+    "config.json": "d185df634c872f06fc6dcb3bad4375d3c447234baea8a6e548103f653b595a35",
+    "tokenizer_config.json": "49f06d15a18f81855c338f8ab6241ca2e502a65b62968be69b74f094489f8175",
+    "tokenizer.json": "f59925fcb90c92b894cb93e51bb9b4a6105c5c249fe54ce1c704420ac39b81af",
+    "special_tokens_map.json": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+    "model.safetensors": "dd6b6e4f52db0a7aff83a13d10e6c5342ef9f6ab799bad3221f4b35ef390fa85"
+  },
+  "torch": "2.5.1",
+  "transformers": "4.57.6",
+  "numpy": "1.26.4",
+  "python": "3.12.16",
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "device": "mps",
+  "dtype": "torch.float32",
+  "attention": "eager",
+  "tokenizer": "XLMRobertaTokenizerFast",
+  "model": "XLMRobertaModel",
+  "unused": [],
+  "max_length": 54,
+  "tokens": 33486,
+  "inputs": 1408,
+  "batch": 32,
+  "elapsed_s": 7.472,
+  "sources": {
+    "stimuli.py": "c5f8c8e3954f15d4425113200119c56d568f106d9460e0371fa4be128cdd8946",
+    "cities.tsv": "1b8d51aa1436b26bb64ac46f7d28144db687c38044bc8beb1e311d912221cf68",
+    "languages.tsv": "13b30e9052f56d32c2e1d16018c9f3f26f786b51d9fd475b1eb27e3c04611348",
+    "PROTOCOL.md": "2746a3fbfaa798d1153afea30169abdf1a05cd18037c883cb8e32de670a1de6a",
+    "measure.py": "6f7cfce80bea0f6a8c581c470e774afaccf67ffc0d31951aa4cede81c79f329c"
+  },
+  "input_sha256": "d4b51c6bf15db4cb97fd8e5b6357b74ddce2f30795b8e1e4a78dcb2f86f76e26"
+}

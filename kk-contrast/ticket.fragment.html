@@ -1,0 +1,29 @@
+<section id="ticketLab" hidden>
+<h1>Два билета. Одно решение для обоих запросов.</h1>
+<p class="lead">Поменяй направление в запросе, оставив два билета на месте. Сравни, как модель оценивает весь билет и каждую строку отдельно. Города и билеты здесь служат примерами. Реальных расписаний в опыте нет.</p>
+<div class="controls">
+<label><span class="caption">Два города</span><select id="ticketPair"></select></label>
+<label><span class="caption">Модель</span><select id="ticketModel"></select></label>
+<label><span class="caption">Где окончание</span><select id="ticketShape"><option value="far">На «вокзале»</option><option value="near">На «городе»</option></select></label>
+<label><span class="caption">Порядок строк</span><select id="ticketOrder"><option value="0">Исходный</option><option value="1">Обратный</option></select></label>
+</div>
+<div class="hero"><div><span class="caption" id="ticketLabel"></span><div class="question" lang="kk" id="ticketQuestion"></div></div><button class="swap" id="ticketSwap">⇄ Развернуть</button></div>
+<div class="cards" id="ticketCards"></div>
+<div class="result" id="ticketScores" aria-live="polite"></div>
+<p class="note">Под решением указаны баллы первого и второго билетов. Зелёная рамка показывает верное направление. При равенстве баллов оба билета получают по половине очка.</p>
+<section class="switch">
+<h2>Что меняет разбиение по строкам</h2>
+<p class="note" id="ticketExplanation"></p>
+<div class="table-wrap"><table><thead><tr><th>Модель</th><th>Целиком</th><th>С вычитанием</th><th>По строкам</th></tr></thead><tbody id="ticketSummary"></tbody></table></div>
+<p class="note">Для каждой модели 128 выборов. На пару городов приходятся два порядка строк и два направления. Для фиксированной формы простая проверка последней буквы перед скобками тоже даёт 100%.</p>
+</section>
+<details><summary>Три способа выбора</summary>
+<p><b>Целиком.</b> Сравниваем запрос с двумя текстами, куда входят заголовок «Пойыз билеті» и обе строки.</p>
+<p><b>С вычитанием.</b> Вычитаем из каждой оценки балл того же билета для обратного маршрута. Модель может предпочитать один билет при любой формулировке. Вычитание помогает увидеть даже малую разницу в реакции на запрос.</p>
+<p><b>По строкам.</b> Сопоставляем город и строку по названию. Для каждой строки сравниваем баллы для ролей «откуда» и «куда» с тем же названием. Усредняем разности в пользу нужных ролей. Здесь уже известны названия и границы строк. Над произвольной новостью так работать без подготовки нельзя.</p>
+<p>При длинной записи из двух билетов получаются одни и те же частоты всех последовательностей до четырёх слов и до 34 символов после очистки. Эти равенства проверены на всех парах. Модели всё равно могут использовать позицию и дальние связи.</p>
+</details>
+</section>
+<style>
+#ticketLab h1{font-size:clamp(30px,4.3vw,44px);max-width:850px}.ticketRow{font:18px/1.37 Georgia,Arial,serif;margin:14px 0}.ticketRow+.ticketRow{border-top:1px dashed #c3cdca;padding-top:13px}.ticketRow span{display:block;font:13px/1.35 Arial,sans-serif;color:var(--muted);margin-top:3px}.tTitle{font:700 12px/1.35 Arial,sans-serif;margin:12px 0;color:var(--muted);letter-spacing:.07em}#ticketLab td:first-child{max-width:30vw}#ticketLab th{overflow-wrap:anywhere}#ticketLab .mini{font-size:12px}.ticketRow mark{padding:0 .06em}@media(max-width:620px){#ticketLab .cards{gap:9px}#ticketLab .cards article{padding-top:10px;padding-bottom:11px}.tTitle{display:inline-block;font-size:11px;margin:5px 0 0}.ticketRow{margin:5px 0;font-size:16px}.ticketRow+.ticketRow{padding-top:6px}.ticketRow span{font-size:11px}.tabs button{font-size:12px}#ticketLab th{font-size:11px}#ticketLab td{padding-left:4px;padding-right:4px}#ticketLab .mini{font-size:11px}}@media(max-width:375px){#ticketLab th{font-size:10px}.tabs button{font-size:11px;padding-left:2px;padding-right:2px}}
+</style>

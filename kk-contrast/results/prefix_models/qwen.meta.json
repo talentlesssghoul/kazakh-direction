@@ -1,0 +1,33 @@
+{
+  "repo": "Qwen/Qwen3-Embedding-0.6B",
+  "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "sha256": {
+    "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+    "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+    "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+    "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd"
+  },
+  "torch": "2.5.1",
+  "transformers": "4.57.6",
+  "numpy": "1.26.4",
+  "python": "3.12.16",
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "device": "mps",
+  "dtype": "torch.float32",
+  "attention": "eager",
+  "tokenizer": "Qwen2TokenizerFast",
+  "model": "Qwen3Model",
+  "unused": [],
+  "max_length": 65,
+  "tokens": 14388,
+  "inputs": 360,
+  "batch": 32,
+  "input_sha256": "c35f2f457f52e191700b719162e29fd52d24a4e9c67c89098de1c750d246d758",
+  "sources": {
+    "prefix.py": "e4d01d7f3d7d2e58d44a0cc868cefbe1f457b976e20e2cae84a8f94f2e0efc5a",
+    "PREFIX.md": "faca4d2291187e459b0e72c3cbf0f9d382adf6ecd7c2d008ff0e2b41c2e82241",
+    "prefix_models.py": "4a8327753c90212a8af92d01f50c1eec3b6fe07410bdaa850996a7a1af43e7b5",
+    "measure.py": "6f7cfce80bea0f6a8c581c470e774afaccf67ffc0d31951aa4cede81c79f329c",
+    "stimuli.py": "c5f8c8e3954f15d4425113200119c56d568f106d9460e0371fa4be128cdd8946"
+  }
+}

@@ -1,0 +1,9 @@
+model	mode	total	exact	exact_correct	space	bold	other	truncated	valid	correct
+qwen2b	short	512	0	0	0	0	0	512	0	0
+qwen2b	head	512	0	0	0	0	0	512	0	0
+qwen2b	attention	512	0	0	0	0	0	512	0	0
+qwen2b	rule	512	0	0	0	0	0	512	0	0
+gemma12b	short	512	512	511	0	0	0	0	512	511
+gemma12b	head	512	512	512	0	0	0	0	512	512
+gemma12b	attention	512	512	512	0	0	0	0	512	512
+gemma12b	rule	512	512	511	0	0	0	0	512	511

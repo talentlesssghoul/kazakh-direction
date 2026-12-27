@@ -1,0 +1,61 @@
+<section id="marksLab" hidden>
+<h1 id="mhead">Куда едет пассажир?</h1>
+<p class="lead" id="mlead">Два сообщения отличаются положением одной буквы <mark lang="kk">н</mark>. Маршрут в запросе остаётся прежним. Переключай знаки в полях и смотри, какое сообщение выберет модель.</p>
+<div class="labChoices msets" aria-label="Набор примеров"><button id="moutside">Буква или знак</button><button id="mroles">Язык полей</button><button id="minside">16 вариантов</button></div>
+<div class="controls">
+<label><span class="caption">Города</span><select id="mpair"></select></label>
+<label><span class="caption">Модель</span><select id="mmodel"></select></label>
+<label><span class="caption">Как сравниваем</span><select id="mway"><option value="reverse">С вычитанием</option><option value="base">Один запрос</option></select></label>
+<label><span class="caption">Тексты и порядок имён</span><select id="mframe"><option value="0">Фраза 1 · А, Б</option><option value="1">Фраза 1 · Б, А</option><option value="2">Фраза 2 · А, Б</option><option value="3">Фраза 2 · Б, А</option></select></label>
+</div>
+<div id="mchoices" class="labChoices" aria-label="Подписи полей" hidden><button data-lang="0">Қайдан / Қайда</button><button data-lang="1">Откуда / Куда</button><button data-lang="2">From / To</button><button data-lang="3">Жөнелу қаласы / Келу қаласы</button></div>
+<div class="hero mhero"><div><span class="caption" id="mreq"></span><div class="question" id="mquery" lang="kk"></div></div>
+<div class="mtasks"><button class="swap" id="mtoggle">Убрать все знаки</button><button class="mcolon" id="mmove">Оставить одно «:»</button></div></div>
+<div class="toolsM"><div class="labChoices" id="mbits" aria-label="Знаки в запросе">
+<button data-bit="0" aria-pressed="true"></button><button data-bit="1" aria-pressed="true"></button><button data-bit="2" aria-pressed="true"></button><button data-bit="3" aria-pressed="true"></button>
+</div><span id="mnote2" class="note" hidden>Меняется только место двоеточия.</span><button id="mdir">⇄ Города</button></div>
+<div id="mcards" class="cards"></div>
+<div class="mcaption" aria-live="polite"><strong id="mverdict"></strong><span id="mstat"></span></div>
+<p class="note" id="mnote"></p>
+<section class="switch">
+<h2 id="mcomptitle">Одинаковые запросы для шести моделей</h2>
+<p class="note" id="mcount"></p>
+<div class="table-wrap"><table><thead><tr><th id="mfirstcol">Модель</th><th id="mleft">Со знаками</th><th id="mright">Без знаков</th><th>Сейчас</th></tr></thead><tbody id="mtable"></tbody></table></div>
+<p class="note">Оценки моделей получены заранее. Числа пересчитываются из сохранённых оценок. При ничьей начисляем половину балла. В каждом сравнении только два текста.</p>
+</section>
+<p id="mmarker" class="note" hidden></p>
+<details><summary>Показать исходные оценки</summary>
+<div class="table-wrap"><table><thead><tr><th>Что сравниваем</th><th>Текст 1</th><th>Текст 2</th></tr></thead><tbody id="mraw"></tbody></table></div>
+<p>Для каждой пары выбран документ с наибольшим баллом. У BGE это оценка совместного чтения запроса и документа. У остальных моделей это косинусное сходство. При двух запросах из каждой оценки вычитаем балл того же документа по встречному маршруту. Точность между моделями сравнивать можно, величины их баллов напрямую сопоставлять нельзя.</p>
+<p>На экране сначала показан один пример смены ответа. В таблице остаются все пары выбранного набора, включая те, где ответ не меняется. Сочетания названий и маршруты условны. Ни одна система бронирования не участвовала в опыте.</p>
+<p>Сначала мы перебрали 16 сочетаний знаков на 32 парах и заметили, что положение двоеточия влияет на выбор. Затем записали прогноз и проверили его на 73 других парах. Эти названия взяты из казахского раздела Unicode CLDR 48. Все предложения составлены для теста.</p>
+</details>
+</section>
+<style>
+#marksLab .msets{margin:15px 0 0}#marksLab .msets button{min-height:35px;border-radius:18px;font-size:13px}#marksLab .mtasks{display:flex;flex-flow:column;align-items:stretch;gap:7px;flex-shrink:0}#marksLab .mtasks .swap{justify-content:center}#marksLab .mcolon{background:none;color:white;font-size:13px;font-weight:520;min-height:35px;padding:5px 12px;border-radius:19px;border:1px solid #72928c}#marksLab .mcolon:hover{border-color:var(--mark)}
+#marksLab h1{font-size:clamp(30px,4.2vw,46px)}
+#marksLab .controls{grid-template-columns:1.21fr 1.18fr 1.1fr 1fr;gap:18px}
+#marksLab .cards{margin-top:7px;margin-bottom:10px}
+#marksLab .correct .check{color:var(--teal)}
+#marksLab .mhero mark{background:none;color:var(--mark);padding:0;font-weight:760}
+#marksLab .route{display:flex;justify-content:space-between;align-items:baseline;gap:9px;flex-wrap:wrap}
+#marksLab .route .mini{font-weight:450;font-size:12px;margin:0}
+#marksLab .toolsM{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:11px 0}
+#mbits{margin:0;gap:6px;flex-wrap:wrap}
+#mbits button,#mdir{background:var(--w);color:var(--ink);font-size:13px;border:1px solid var(--rule);padding:6px 12px;min-height:36px;border-radius:8px;min-width:0;font-weight:550}
+#mbits button:hover,#mdir:hover{border-color:var(--teal)}
+#mbits button[aria-pressed=true]{color:#fff;background:var(--teal);border-color:var(--teal)}
+#mdir{white-space:nowrap}
+#marksLab .mcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 15px;align-items:baseline;font-size:17px;margin:16px 0 6px}
+#mstat{font-size:15px;font-weight:600}
+#mtable td:last-child{font-weight:700;color:var(--teal)}
+#mtable small{display:block;font-size:11px;font-weight:480;color:var(--muted)}
+#mraw td:not(:first-child){font:13px ui-monospace,Menlo,monospace}
+#marksLab .question,#mraw td{overflow-wrap:anywhere}
+#marksLab .mtarget{border-bottom:1px dotted currentColor}
+.m-examples{display:flex;gap:5px;flex-wrap:wrap;margin:-7px 0 20px}.m-examples button{font-size:13px;background:var(--w);border:1px solid var(--rule);border-radius:20px;padding:7px 12px}.m-examples button:hover{border-color:var(--teal)}
+@media(max-width:820px){#marksLab .controls{grid-template-columns:1fr 1fr;gap:13px 17px}.tabs button{font-size:13px}#mbits button{flex:none}}
+@media(max-width:620px){#marksLab .mtasks.isExternal{align-self:stretch}#marksLab .mtasks.isRoles{display:flex;align-self:stretch}#marksLab .mtasks{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}#marksLab .mtasks .swap,#marksLab .mcolon{white-space:normal;font-size:12.5px;line-height:1.2;padding:6px 9px}.tabs button{font-size:12px}#marksLab .controls{gap:11px 13px}#marksLab select{font-size:14px}#marksLab .toolsM{align-items:start;gap:8px}#mbits{display:grid;grid-template-columns:auto auto;flex:1;gap:5px}#mbits button,#mdir{font-size:12px;padding:5px 6px;min-height:35px}#marksLab th{font-size:11px}#marksLab td{font-size:12px}#marksLab .route .mini{font-size:11.5px}#marksLab .mcaption{font-size:16px}#mstat{font-size:14px}#mraw td:not(:first-child){font-size:11px}#mtable small{font-size:10px}#marksLab .check{font-size:11.5px}#marksLab .sentence{overflow-wrap:anywhere}.m-examples button{font-size:12px;padding:6px 9px}.m-examples{margin:0 0 12px}}
+#marksLab .mhero .nrole{color:#8ff4d6;text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:2px}#mchoices button{font-size:13px;padding:7px 10px;flex:none;min-height:35px}#mchoices{flex-wrap:wrap;margin:-2px 0 13px}#mmarker{line-height:1.45;padding:9px 0 3px;color:var(--ink)}#marksLab .mhero .question{line-height:1.42}
+@media(max-width:620px){#marksLab .msets button{font-size:12px;line-height:1.18;border-radius:11px}#mchoices{display:grid;grid-template-columns:1fr 1fr;margin-top:0}#mchoices button{font-size:12px;min-height:37px;padding:5px 9px}#marksLab th{overflow-wrap:anywhere}#marksLab th:first-child{width:32%}#mcount{overflow-wrap:anywhere}#marksLab .mtasks{align-self:stretch}#marksLab .mhero .question{font-size:18px}}
+</style>

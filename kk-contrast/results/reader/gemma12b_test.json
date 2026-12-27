@@ -1,0 +1,25 @@
+{
+  "repo": "mlx-community/gemma-3-12b-it-4bit",
+  "revision": "86cc6a8dedbc456dd0e4af01a9d09f396f77e558",
+  "files": {
+    "model-00001-of-00002.safetensors": "995cbd05b7bfd8f5ab5307b476eb5496b5ec3f5256a9dd26366236ce8816c93f",
+    "model-00002-of-00002.safetensors": "8b7af7eb5ff32109fc65cbcd0af5b8016ac0de46df17f40705f043f899495333",
+    "tokenizer_config.json": "0d95398b39395e5cfb290683a78f3fb0551223c672d8b033333c1a5307473760",
+    "chat_template.json": "fe16baf728db49457cde32802cd7efc0ac8a7a9877dbe22fe3322b2d9dc6ccd9",
+    "tokenizer.json": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795",
+    "config.json": "73ed96a3f1d596fcf3c07f17ed7e4358fd99be688c97da45f2464fd48dd069ed"
+  },
+  "mlx_lm": "0.1.dev1013+g27402086c",
+  "mlx": "0.33.0",
+  "transformers": "5.27.1",
+  "batch": 12,
+  "A": 236776,
+  "B": 236799,
+  "split": "test",
+  "prompts_sha256": "197e9dd6a00c7931d38acf84f51fbb0e2f44d19d46a75240060473741d476ed9",
+  "reader_sha256": "f64bcf0c9d9f19c6f9eb310b03b714e14cb118db0dbb4d8752a9452e64364c48",
+  "head_check_abs": 0.0,
+  "batch_check_abs": 0.25,
+  "scored": "model(x)[:, -1, :] with equal-length batches",
+  "seconds": 108.17
+}

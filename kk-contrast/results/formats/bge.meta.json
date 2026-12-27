@@ -1,0 +1,36 @@
+{
+  "repo": "BAAI/bge-reranker-v2-m3",
+  "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+  "sha256": {
+    "config.json": "13dcd6c31d9fec9d1d8e158702072f62d7fa7d312a64b9fe057bec9a08cfe41a",
+    "tokenizer_config.json": "7e4c1cc848840aeccdd763458c18dd525eb0f795c992e00ebe9c28554e7db2d4",
+    "tokenizer.json": "69564b696052886ed0ac63fa393e928384e0f8caada38c1f4864a9bfbf379c15",
+    "special_tokens_map.json": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+    "model.safetensors": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286"
+  },
+  "torch": "2.5.1",
+  "transformers": "4.57.6",
+  "numpy": "1.26.4",
+  "python": "3.12.16",
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "device": "mps",
+  "dtype": "torch.float32",
+  "attention": "eager",
+  "tokenizer": "XLMRobertaTokenizerFast",
+  "model": "XLMRobertaForSequenceClassification",
+  "unused": [],
+  "max_length": 41,
+  "tokens": 229608,
+  "inputs": 7680,
+  "batch": 32,
+  "input_sha256": "e68f778c3d3530a452e27493a7405d0e475e5b22c9b908d88728261f3ef047c9",
+  "sources": {
+    "formats.py": "be996fb46787e10885ef19ac2d6c4f3e37cbdee8a73515803d0083d5dd677451",
+    "FORMAT.md": "5d7030880a7df057c941cd69ba20d6a0f16c29aa2601631cae4d91bb4028b506",
+    "stations.tsv": "c5501e50c492cac6a3a56e32058011a68df94aad08e92e61ece7d82d208f0bd5",
+    "stimuli.py": "c5f8c8e3954f15d4425113200119c56d568f106d9460e0371fa4be128cdd8946",
+    "cities.tsv": "1b8d51aa1436b26bb64ac46f7d28144db687c38044bc8beb1e311d912221cf68",
+    "measure.py": "6f7cfce80bea0f6a8c581c470e774afaccf67ffc0d31951aa4cede81c79f329c"
+  },
+  "replication_max_abs": 4.980460488468452e-11
+}

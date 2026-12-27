@@ -1,0 +1,24 @@
+{
+  "repo": "Qwen/Qwen3-VL-2B-Instruct",
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "files": {
+    "model.safetensors": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+    "tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+    "chat_template.json": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4",
+    "tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+    "config.json": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b"
+  },
+  "mlx_lm": "0.1.dev1013+g27402086c",
+  "mlx": "0.33.0",
+  "transformers": "5.27.1",
+  "batch": 12,
+  "A": 32,
+  "B": 33,
+  "split": "test",
+  "prompts_sha256": "b8dd2cb61bb623916c57902753cb3a2e5d4355372af1ed646215b1b8a8c5eade",
+  "reader_sha256": "f64bcf0c9d9f19c6f9eb310b03b714e14cb118db0dbb4d8752a9452e64364c48",
+  "head_check_abs": 0.0,
+  "batch_check_abs": 0.0,
+  "scored": "model(x)[:, -1, :] with equal-length batches",
+  "seconds": 30.04
+}

@@ -1,0 +1,6 @@
+mask1	mask2	queries	same_length	same_bag	identical
+1010	city_colons	128	128	128	0
+0101	label_dots	128	128	128	0
+1100	0011	128	128	128	0
+1001	0110	128	128	128	0
+0000	1111	128	0	0	0

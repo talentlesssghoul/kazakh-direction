@@ -1,0 +1,7 @@
+__pycache__/
+.ruff_cache/
+cache/
+*.pyc
+*.tmp
+kk-direction-study.zip
+reviewer-*.tsv

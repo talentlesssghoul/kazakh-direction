@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Одна «н» меняет маршрут · Казахский поиск</title>
+<style>
+:root{--ink:#142c31;--muted:#496067;--teal:#006a60;--rule:#ced8d5;--canvas:#f6f7f3;--mark:#fbd264;--red:#a43826;--navy:#112e33;--w:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:0 auto;max-width:1040px;padding:0 32px 54px}
+header,.flex{display:flex;align-items:center;justify-content:space-between;gap:16px}header{border-bottom:1px solid var(--rule);padding:19px 0;letter-spacing:.11em;font-size:11px;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.brand{display:flex;gap:10px;align-items:center}header svg{height:24px;width:33px}.tag{color:var(--muted);letter-spacing:.08em}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5.2vw,56px);letter-spacing:-.048em;line-height:1.06;font-weight:640;margin:30px 0 12px}h2{font-size:25px;letter-spacing:-.025em;margin:0 0 7px}h3{font-size:16px}
+.lead{max-width:820px;color:var(--muted);font-size:17px;line-height:1.47}button,select{appearance:none;-webkit-appearance:none;font:inherit;color:inherit;cursor:pointer}select{background:transparent;border:0;width:100%;line-height:1.35;min-height:32px;padding:2px 27px 1px 0;font-weight:650;border-radius:0;font-size:16px}label{display:block;min-width:0;position:relative;border-bottom:1px solid #8b9e9c;padding:0 0 4px}label:after{content:"";position:absolute;right:5px;bottom:19px;border-right:2px solid var(--teal);border-bottom:2px solid var(--teal);width:7px;height:7px;transform:rotate(45deg);pointer-events:none}
+:focus-visible{outline:3px solid #26988d;outline-offset:4px}
+.controls{display:grid;grid-template-columns:1.12fr 1.32fr 1fr 1fr;gap:26px;margin:26px 0 22px}
+.caption{display:block;font-size:12px;color:var(--muted);font-weight:520}
+.hero{padding:23px 26px;background:var(--navy);color:var(--w);border-radius:15px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.hero .caption{color:#b4d6cf;letter-spacing:.03em}.question{font-weight:580;letter-spacing:-.018em;font-size:clamp(19px,2.7vw,27px);line-height:1.27;margin-top:5px}.swap{background:var(--mark);color:#213436;font-size:15px;font-weight:650;line-height:1.24;border-radius:28px;min-height:46px;padding:11px 17px;border:0;display:inline-flex;align-items:center;gap:9px;white-space:nowrap;flex-shrink:0}.swap svg{width:25px;height:18px}.swap:hover{background:#ffe094}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:13px 0 22px}
+article{min-width:0;border:1px solid var(--rule);background:var(--w);padding:19px 22px 18px;border-radius:14px}article.correct{border:2px solid var(--teal);padding:18px 21px 17px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.11em;font-weight:700;color:var(--muted)}
+.check{color:var(--teal);font-size:13px;font-weight:660}
+.sentence{font-size:clamp(19px,2vw,22px);line-height:1.42;letter-spacing:-.01em;font-family:Georgia,Arial,serif;margin:12px 0 15px;min-height:2.9em}
+mark{color:var(--ink);background:var(--mark);font-weight:750;border-radius:3px;padding:0 .04em}
+.route{font-size:14px;font-weight:600;line-height:1.3;color:var(--muted)}
+.result{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);background:white;border-radius:13px;overflow:hidden;margin:0 0 14px}
+.out{padding:16px 21px;min-width:0}.out+.out{border-left:1px solid var(--rule)}.answer{font-weight:640;font-size:20px;margin-top:4px;line-height:1.26;letter-spacing:-.02em}.ok{color:var(--teal)}.err{color:var(--red)}
+.mini{font:13px/1.42 ui-monospace,Menlo,monospace;white-space:nowrap;color:var(--muted);margin-top:7px}
+.note{color:var(--muted);font-size:14px}.switch{border-top:1px solid var(--rule);padding:22px 0 0;margin:27px 0 0}
+.table-wrap{border-radius:9px;background:white;margin:15px 0 13px;border:1px solid var(--rule);overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;border-bottom:1px solid #dfe6e4;padding:10px 14px}
+th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}th{font-weight:620;color:var(--muted);background:#eaf0ed;font-size:13px}tr.active td{background:#fdf2d2;font-weight:660}td:first-child{font-weight:580}
+details{border-top:1px solid var(--rule);padding:17px 0;margin-top:16px}summary{cursor:pointer;color:var(--teal);font-weight:660}details p{margin:12px 0;max-width:790px}details table{background:white;border-radius:9px;overflow:hidden}details td{vertical-align:top}
+footer{font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding:16px 0 0}
+@media(max-width:820px){main{padding:0 22px 30px}.controls{grid-template-columns:1fr 1fr;gap:13px 22px}.out{padding:13px}.answer{font-size:17px}.mini{font-size:11px}.lead{font-size:16px}header{font-size:10px}.hero{padding:17px 19px}.swap{font-size:14px}.sentence{min-height:4em}article{padding:15px}article.correct{padding:14px}}
+@media(max-width:620px){main{padding:0 15px 25px}header{font-size:10px;letter-spacing:.055em;padding:13px 0}header svg{width:24px}.tag{font-size:9px;letter-spacing:.04em}h1{margin:21px 0 9px;font-size:35px}.lead{font-size:15px}.controls{margin:17px 0 18px;gap:12px}select{font-size:15px}.hero{align-items:flex-start;flex-direction:column;padding:15px 17px;gap:12px}.swap{min-height:39px;padding:9px 14px}.question{font-size:20px}.cards{grid-template-columns:1fr;gap:9px;margin:9px 0 16px}.sentence{font-size:19px;margin:5px 0 9px;min-height:0}.result{grid-template-columns:1fr;gap:0}.out+.out{border-left:0;border-top:1px solid var(--rule)}.out{padding:11px 14px;display:grid;align-items:baseline;grid-template-columns:1fr auto;gap:1px}.out .caption{font-size:13px}.answer{font-size:16px;margin-top:0}.mini{grid-column:1/3;margin:3px 0 0;font-size:12px}.eyebrow{font-size:10px}.check,.route{font-size:12px}.note{font-size:13px}h2{font-size:21px}th,td{font-size:12px;padding:9px 6px}th{line-height:1.23}td:first-child{overflow-wrap:anywhere}details td{max-width:40vw}.switch{margin-top:21px;padding-top:17px}.brand{gap:6px}}
+@media(max-width:360px){h1{font-size:31px}.tag{display:none}select{font-size:14px}th,td{font-size:11px}.out .caption{font-size:12px}}
+</style></head><body>
+<main>
+<header><span class="brand"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M1 6h30l-5-5M33 16H3l5 5" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>Talentless Studio</span><span class="tag">Казахский поиск · опыт 01</span></header>
+<h1>Одна «н» меняет маршрут</h1>
+<p class="lead">Оба текста содержат одни и те же слова. Названия идут в том же порядке. Смотри, где стоит последняя <mark lang="kk">н</mark>, и сравни выбор модели до и после смены направления.</p>
+<div class="controls">
+<label><span class="caption">Пара</span><select id="pair" aria-label="Пара городов или языков"></select></label>
+<label><span class="caption">Способ поиска</span><select id="model" aria-label="Способ поиска"></select></label>
+<label><span class="caption">Порядок названий</span><select id="order"><option value="0">Исходный</option><option value="1">Обратный</option></select></label>
+<label><span class="caption">Формулировка текста</span><select id="frame"><option value="0">Первая</option><option value="1">Вторая</option></select></label>
+</div>
+<div class="hero"><div><span class="caption" id="request"></span><div class="question" id="question" lang="kk"></div></div>
+<button class="swap" id="swap"><svg viewBox="0 0 30 18" aria-hidden="true"><path d="M1 5h27l-4-4M29 13H2l4 4" stroke="currentColor" stroke-width="2" fill="none"/></svg>Развернуть</button></div>
+<div class="cards" id="cards"></div>
+<div id="result" class="result" aria-live="polite"></div>
+<p class="note" id="hint"></p>
+<details><summary>Откуда взялись баллы</summary>
+<p>Для каждой формулировки модель оценивает оба документа. Большее значение выигрывает. Здесь сохранённые результаты опыта. При смене направления пересчитывается итог по тем же оценкам.</p>
+<div class="table-wrap"><table><thead><tr><th>Запрос</th><th>Текст 1</th><th>Текст 2</th></tr></thead><tbody id="raw"></tbody></table></div>
+<p><b>Один запрос.</b> Берём баллы первой строки. <b>Два запроса.</b> Вычитаем вторую строку из первой. Это убирает постоянное предпочтение одного текста.</p>
+<p><b>Четыре формы.</b> Берём два порядка названий для нужного направления и два для обратного. В каждой колонке считаем среднее строк 3 и 4 минус среднее строк 5 и 6. Тут использована развёрнутая формулировка. Улучшение может быть связано в том числе с совпадением слов.</p>
+</details>
+<section class="switch"><h2 id="sumtitle"></h2><p class="note" id="sub"></p>
+<div class="table-wrap"><table><thead><tr><th>Метод</th><th>Один<br>запрос</th><th>Два<br>запроса</th><th>Четыре<br>формы</th></tr></thead><tbody id="totals"></tbody></table></div>
+<p class="note" id="foot"></p></section>
+<details><summary>Что проверяет опыт</summary>
+<p>В поиске уже выбраны два объекта. Сравниваются два текста о противоположных направлениях. В одном окончание исходного падежа связано с первым названием, в другом со вторым. Названия сами по себе, длина и частоты токенов в парах совпадают.</p>
+<p>Количество токенов проверено у трёх энкодеров и BGE. Они читают порядок символов и контекст, поэтому совпадение частот не обязывает их ошибаться. BGE оценивает текст вместе с запросом. Словарь знает формы из генератора и показывает верхнюю границу на этих примерах.</p>
+<p>Оценки ограничены заданными шаблонами. В обычных новостях бывает несколько городов, пересадки и отрицания. Для вывода о таких случаях требуется отдельная проверка. Разворачивать запрос умеем, когда исходный пункт и цель заданы явно.</p>
+</details>
+<footer>Внутренняя демонстрация · Данные хранятся в файле · Интернет не нужен</footer>
+</main>
+<script>
+'use strict';
+const source=__PAYLOAD__;
+const names={large:'E5-large-instruct',e5:'E5-small',qwen:'Qwen3-Embedding 0.6B',bge:'BGE-reranker-v2-m3',char:'Фрагменты по 3–5 знаков',words:'Совпадения слов',grammar:'Правило падежей',dense:'Среднее трёх энкодеров'};
+const $=id=>document.getElementById(id);
+let dir=1;
+for (const [split,title] of [['demo','Для знакомства'],['test','Проверочные пары'],['transfer','Перевод с языка на язык']]){
+ const g=document.createElement('optgroup'); g.label=title;
+ for (const p of source.items.filter(x=>x.split===split)){g.append(new Option(p.a+' · '+p.b,p.id))}
+ $('pair').append(g)
+}
+Object.keys(names).filter(x=>x!=='dense').forEach(x=>$('model').append(new Option(names[x],x)));
+const fmt=x=>Math.abs(x)<5e-7?'0,000000':x.toFixed(6).replace('.',',').replace('-','−');
+const percent=x=>(100*x).toFixed(1).replace('.',',')+'%';
+function render(){
+ const p=source.items.find(x=>x.id===$('pair').value),lang=p.split==='transfer',m=$('model').value;
+ const offset=4*Number($('frame').value)+2*Number($('order').value);
+ const round=q=>p.s[m][q].slice(offset,offset+2);
+ const indices=[dir,dir^1,4+dir,6+dir,4+(dir^1),6+(dir^1)];
+ const r=indices.map(round);
+ const colors=['ok','err'];
+ const route=i=>i?p.b+' → '+p.a:p.a+' → '+p.b;
+ $('request').textContent='Запрос · '+route(dir);
+ $('question').textContent=p.q[dir];
+ $('cards').innerHTML=[0,1].map(i=>{
+   const doc=p.d[offset+i].replace(/(қаласына|тіліне)н(?=[\s.,])/g,'$1<mark>н</mark>');
+   return '<article class="'+(i===dir?'correct':'')+'"><div class="flex"><span class="eyebrow">Текст '+(i+1)+'</span><span class="check">'+(i===dir?'✓ Верное направление':'')+'</span></div><p class="sentence" lang="kk">'+doc+'</p><p class="route">'+route(i)+'</p></article>'
+ }).join('');
+ const methods=[r[0],r[0].map((a,i)=>a-r[1][i]),r[2].map((a,i)=>(a+r[3][i]-r[4][i]-r[5][i])/2)];
+ $('result').innerHTML=methods.map((v,i)=>{
+   const chosen=Math.abs(v[0]-v[1])<1e-9?-1:Number(v[1]>v[0]);
+   const cls=chosen<0?'':colors[Number(chosen!==dir)];
+   return '<div class="out"><div class="caption">'+['Один запрос','Два запроса','Четыре формы'][i]+'</div><div class="answer '+cls+'">'+(chosen<0?'Ничья':'Текст '+(chosen+1)+' · '+(chosen===dir?'верно':'ошибка'))+'</div><div class="mini">'+fmt(v[0])+' / '+fmt(v[1])+'</div></div>'
+ }).join('');
+ $('hint').textContent='Слева балл текста 1, справа текста 2. Выше — лучше. Это '+(m==='bge'?'логиты совместной модели':m==='words'?'число общих слов':m==='char'?'сходство наборов символьных фрагментов':m==='grammar'?'сравнение отмеченных падежами ролей':'косинусная близость векторов')+' или разность баллов. Сравнивать значения можно внутри одного способа.';
+ $('raw').innerHTML=indices.map((j,i)=>'<tr><td lang="kk">'+p.q[j]+'</td><td>'+fmt(r[i][0])+'</td><td>'+fmt(r[i][1])+'</td></tr>').join('');
+ $('sumtitle').textContent=lang?'На восьми парах языков':'На 32 проверочных парах городов';
+ $('sub').textContent=(p.split==='demo'?'Пример выше не входил в эту статистику. ':'')+(lang?'Дополнительная проверка, 64 выбора на модель. ':'По 256 выборов на модель. ')+'Учитываются оба направления, два порядка названий и две фразы. Ничья даёт полбалла.';
+ const agg=source.aggregate[lang?'transfer':'test'];
+ $('totals').innerHTML=['e5','large','qwen','dense','bge','words','char','grammar'].map(k=>'<tr class="'+(m===k?'active':'')+'"><td>'+names[k]+'</td>'+agg[k].map(x=>'<td>'+percent(x)+'</td>').join('')+'</tr>').join('');
+ $('foot').textContent='Обратный запрос проверен здесь для двух вариантов. Применять его ко всей базе рискованно. В коротких фразах простому поиску помогает совпадение букв на границе слов. В отчёте эта подсказка устранена отдельным тестом.';
+}
+$('swap').addEventListener('click',()=>{dir^=1;render()});
+['pair','model','order','frame'].forEach(id=>$(id).addEventListener('change',render));
+render();
+</script></body></html>

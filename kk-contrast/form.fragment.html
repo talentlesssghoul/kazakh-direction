@@ -1,0 +1,37 @@
+<section id="formatLab" hidden>
+<h1>Тот же маршрут. Результат наоборот.</h1>
+<p class="lead">Сравни, что выдаст один и тот же поиск, если записать маршрут фразой или заполнить поля «Қайдан» и «Қайда». Здесь баллы считаются на твоём устройстве по совпадениям фрагментов длиной от 3 до 5 символов.</p>
+<div class="locInputs">
+  <label><span class="caption">Откуда</span><input id="fromCity" value="Омбы" maxlength="28" autocomplete="off" spellcheck="false"></label>
+  <button class="swap" id="flipCities" aria-label="Поменять города местами">⇄</button>
+  <label><span class="caption">Куда</span><input id="toCity" value="Түмен" maxlength="28" autocomplete="off" spellcheck="false"></label>
+</div>
+<div class="m-examples" aria-label="Примеры сочетаний">
+<button data-cities="Омбы|Түмен">Омбы → Түмен</button><button data-cities="Ақтау|Ақтөбе">Ақтау → Ақтөбе</button><button data-cities="Қазан|Қарағанды">Қазан → Қарағанды</button>
+</div>
+<p id="badCity" role="alert" class="err" hidden>Введи два разных названия. Допустимы буквы и дефис.</p>
+<div id="labContent">
+<div class="labChoices" id="formatOptions">
+<button data-format="0" aria-pressed="true">Вопрос</button><button data-format="1" aria-pressed="false">Поля без знаков</button><button data-format="2" aria-pressed="false">Поля со знаками</button>
+</div>
+<div class="hero"><div><span id="formSource" class="caption"></span><div class="question" id="formQuestion" lang="kk"></div></div></div>
+<div id="labCards" class="cards"></div>
+<p id="reversal" class="lead" aria-live="polite"></p>
+<div class="table-wrap"><table><thead><tr><th>Близость текста</th><th>К запросу</th><th>К обратному</th><th>Разность</th></tr></thead><tbody id="calc"></tbody></table></div>
+<p class="note">Из первого балла вычитаем второй. Выигрывает бо́льшая разность. Здесь проверяется только поиск по символам. Этот расчёт ничего не говорит о работе конкретной билетной системы.</p>
+</div>
+<section class="switch"><h2>Повтори проверку на 32 новых парах</h2>
+<p class="note">Скрипт построит по два текста в каждой из двух формулировок, поменяет порядок названий и проверит оба направления. Получится 256 решений на каждый формат. Изменение городов выше на этот набор не влияет.</p>
+<button class="runLab" id="recheck">Пересчитать все примеры</button>
+<div class="table-wrap" id="labStats" hidden><table><thead><tr><th>Как задан маршрут</th><th>Верно</th><th>Ошибка</th><th>Ничья</th></tr></thead><tbody id="trialResults"></tbody></table></div>
+<p class="note" id="labStatus" aria-live="polite"></p>
+</section>
+<details><summary>Что делает алгоритм</summary>
+<p>Для первых двух режимов поиск оставляет буквы и соединяет слова одним пробелом. В третьем сохраняет пунктуацию. Затем он подсчитывает все перекрывающиеся цепочки по 3, 4 и 5 знаков, включая пробелы, и сравнивает векторы их частот по косинусу.</p>
+<p>В вопросе «Омбы қаласынан Түмен қаласына ...» встречается «н Тү». В очищенных полях «Қайдан Омбы Қайда Түмен» тот же тип совпадения уже указывает на Омбы. В другой части фразы подсказку даёт и буква «а». Если убрать все фрагменты, пересекающие границу перед названием города, в этом тесте останутся только ничьи.</p>
+<p>Это отдельный опыт. Сначала заметили закономерность на 32 парах. Затем сформулировали прогноз и проверили на новых 64 названиях в тех же двух шаблонах. Свои произвольные названия могут дать другой результат.</p><p>В 9 180 сочетаниях 136 названий мы перебрали обе фразы и оба порядка имён. Если первые три буквы совпадали, вопрос дал 60 ничьих из 60. На очищенных полях осталось 44 ничьи. На остальных сочетаниях вопрос дал 36 660 побед, а поля — 36 650 ошибок. Все десять исключений содержат «Қазан». Обратный запрос при подсчёте здесь второй раз не учитываем.</p>
+</details>
+</section>
+<style>
+[hidden]{display:none!important}.tabs,.labChoices{display:flex;gap:6px;margin:15px 0;flex-wrap:wrap}.tabs button,.labChoices button,.runLab{padding:9px 15px;border:1px solid var(--rule);border-radius:24px;font-size:14px;font-weight:650;background:#fff;min-height:40px}.tabs button[aria-pressed=true],.labChoices button[aria-pressed=true],.runLab{background:var(--teal);color:white;border-color:var(--teal)}.tabs button:hover,.labChoices button:hover,.runLab:hover{border-color:var(--teal)}.locInputs{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;margin:23px 0}.locInputs input{width:100%;border:0;background:transparent;font-size:21px;color:var(--ink);font-weight:620;outline-offset:1px}.locInputs label:after{display:none}.locInputs button{font-size:22px;line-height:1;min-width:45px;text-align:center;padding:11px 12px;justify-content:center}.runLab{margin:16px 0 6px;border-radius:9px}.runLab:disabled{opacity:.6}.labChoices{margin:18px 0 10px}.labChoices button{border-radius:8px}#formatLab h1{font-size:clamp(32px,4.5vw,45px)}#formatLab .note{max-width:810px}#formatLab #reversal{line-height:1.5;color:var(--ink)}#calc td:not(:first-child){font-family:ui-monospace,Menlo,monospace}#labStatus{padding-top:5px}#formatLab mark{background:var(--mark)}#formatLab .check.err{color:var(--red)}@media(max-width:620px){.tabs,.labChoices{flex-wrap:nowrap;gap:5px}.tabs button,.labChoices button{line-height:1.22;flex:1;min-width:0;padding:8px 5px;font-size:13px}.locInputs{gap:9px}.locInputs input{font-size:17px}.locInputs button{min-width:40px;min-height:40px}#calc td{font-size:11.5px}#formatLab th{font-size:11.2px}#formatLab td{padding:9px 4px}#formatLab .hero{gap:6px}#formatLab .question{overflow-wrap:anywhere}.locInputs{margin:14px 0}#formatLab .sentence{overflow-wrap:anywhere}}
+</style>

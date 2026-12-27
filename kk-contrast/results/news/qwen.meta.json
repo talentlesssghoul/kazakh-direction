@@ -1,0 +1,37 @@
+{
+  "repo": "Qwen/Qwen3-Embedding-0.6B",
+  "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "sha256": {
+    "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+    "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+    "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+    "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd"
+  },
+  "torch": "2.5.1",
+  "transformers": "4.57.6",
+  "numpy": "1.26.4",
+  "python": "3.12.16",
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "device": "mps",
+  "dtype": "torch.float32",
+  "attention": "eager",
+  "tokenizer": "Qwen2TokenizerFast",
+  "model": "Qwen3Model",
+  "unused": [],
+  "max_length": 216,
+  "tokens": 59628,
+  "inputs": 955,
+  "batch": 32,
+  "elapsed_s": 15.052,
+  "sources": {
+    "stimuli.py": "c5f8c8e3954f15d4425113200119c56d568f106d9460e0371fa4be128cdd8946",
+    "cities.tsv": "1b8d51aa1436b26bb64ac46f7d28144db687c38044bc8beb1e311d912221cf68",
+    "languages.tsv": "13b30e9052f56d32c2e1d16018c9f3f26f786b51d9fd475b1eb27e3c04611348",
+    "PROTOCOL.md": "2746a3fbfaa798d1153afea30169abdf1a05cd18037c883cb8e32de670a1de6a",
+    "measure.py": "6f7cfce80bea0f6a8c581c470e774afaccf67ffc0d31951aa4cede81c79f329c",
+    "results/news.tsv": "b45bf9ecac3a12ebf45ef8b5ae701565d17f1f63b460e9cd92d26092377e15bd",
+    "corpus.py": "61f796a4ca7553a5963d9e33302d7e5fe6da8338ad52f9f259ae5d087b1106a7",
+    "extra.tsv": "ba90bdaf050f81aa7922255de875af7a8c88f72045930b17189a193dd5c87e26"
+  },
+  "input_sha256": "34537744eafff7fe912f4ab737215f7242907e15ad65ed396a0386b988686221"
+}

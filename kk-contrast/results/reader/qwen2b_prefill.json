@@ -1,0 +1,17 @@
+{
+  "repo": "Qwen/Qwen3-VL-2B-Instruct",
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "files": {
+    "model.safetensors": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+    "tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+    "chat_template.json": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4",
+    "tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+    "config.json": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b"
+  },
+  "prefix": "{\"answer\":\"",
+  "prompt_sha256": "3fa4873d259cae2282cd02fbf6614f73f163d6797f4f993fc174abfa68d20bf4",
+  "script": "072e020261a2333b8623683c921c65dc23ddb249c8d6ea52f505ff77661ca67b",
+  "batch": 12,
+  "A": 32,
+  "B": 33
+}

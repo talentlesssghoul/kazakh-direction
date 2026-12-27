@@ -1,0 +1,29 @@
+{
+  "repo": "Nurlykhan/kazembed-v5",
+  "revision": "5c701d72143a00979b450aeef2c63b93fa1811d4",
+  "sha256": {
+    "config.json": "b34e08355d6f98746b6a060e1d4eec19fac5021a1326e45f6d9c9afa9ef0b0bd",
+    "tokenizer_config.json": "327452a6338719a2e54cd1a90a12481faa668156099377a9f4a7e8c4617a5adf",
+    "tokenizer.json": "883b037111086fd4dfebbbc9b7cee11e1517b5e0c0514879478661440f137085",
+    "special_tokens_map.json": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+    "model.safetensors": "0579b07073d7da806177eaa5abe6a3be9fdb94d1c1a620313bc78ddeab247e34"
+  },
+  "torch": "2.5.1",
+  "transformers": "4.57.6",
+  "numpy": "1.26.4",
+  "python": "3.12.16",
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "device": "mps",
+  "dtype": "torch.float32",
+  "attention": "eager",
+  "tokenizer": "XLMRobertaTokenizerFast",
+  "model": "XLMRobertaModel",
+  "unused": [],
+  "text_sha256": "d2e9b8da9cde356eb62d34a546c0eae26196debbd9769a03ced0e220d4128228",
+  "ids_sha256": "6f529470861b022528e11fbaf0e850fd12a12baaf285b2ad122d7f1e2052203d",
+  "batch": 32,
+  "source": "fd25c5b2aa3302cd807ae9ee45391a5739a18262e2e7bcbeade011452c74c179",
+  "max_length": 101,
+  "tokens": 79024,
+  "inputs": 3517
+}

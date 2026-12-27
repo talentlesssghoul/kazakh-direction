@@ -1,0 +1,56 @@
+{
+  "repo": "intfloat/multilingual-e5-large-instruct",
+  "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+  "sha256": {
+    "config.json": "d185df634c872f06fc6dcb3bad4375d3c447234baea8a6e548103f653b595a35",
+    "tokenizer_config.json": "49f06d15a18f81855c338f8ab6241ca2e502a65b62968be69b74f094489f8175",
+    "tokenizer.json": "f59925fcb90c92b894cb93e51bb9b4a6105c5c249fe54ce1c704420ac39b81af",
+    "special_tokens_map.json": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+    "model.safetensors": "dd6b6e4f52db0a7aff83a13d10e6c5342ef9f6ab799bad3221f4b35ef390fa85"
+  },
+  "torch": "2.5.1",
+  "transformers": "4.57.6",
+  "numpy": "1.26.4",
+  "python": "3.12.16",
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "device": "mps",
+  "dtype": "torch.float32",
+  "attention": "eager",
+  "tokenizer": "XLMRobertaTokenizerFast",
+  "model": "XLMRobertaModel",
+  "unused": [],
+  "max_length": 57,
+  "tokens": 79460,
+  "inputs": 2336,
+  "batch": 32,
+  "code": "199c61a21c6256220e15f26bc531cdeae824c38829ed949a9e7e8a982009e710",
+  "plan": "1291459a94bc2419bc3eed94426b008f76c227ead16502dab95d79b60368d39c",
+  "inputs_sha256": "cd92b142022ea6ff3fab91f3b6fa134f790268741690dc0735148755cb62c2be",
+  "max_abs_kk": 4.999811675787669e-11,
+  "changes": {
+    "base": 0,
+    "reverse": 0,
+    "base_goal_first": 0,
+    "reverse_goal_first": 0,
+    "move_n": 0,
+    "balanced": 0
+  },
+  "labels": {
+    "kk": [
+      "Қайдан",
+      "Қайда"
+    ],
+    "ru": [
+      "Откуда",
+      "Куда"
+    ],
+    "en": [
+      "From",
+      "To"
+    ],
+    "kk_city": [
+      "Жөнелу қаласы",
+      "Келу қаласы"
+    ]
+  }
+}
