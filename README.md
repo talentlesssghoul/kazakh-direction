@@ -13,8 +13,8 @@ Now move just the **colon**. The intended trip stays the same.
 
 | Query pattern | Correct paired decisions | Correct single-query decisions |
 | --- | ---: | ---: |
-| Қайдан**:** A. Қайда B | 5 / 292 | 169 / 584 |
-| Қайдан A. Қайда**:** B | 285 / 292 | 372 / 584 |
+| `Қайдан: A. Қайда B` | 5 / 292 | 169 / 584 |
+| `Қайдан A. Қайда: B` | 285 / 292 | 372 / 584 |
 
 These are measured choices for **multilingual-e5-large-instruct** on synthetic Kazakh passages. For a paired decision, subtract each passage’s score for the return trip from its score for the requested trip. The two columns use different units. The 292 comparisons come from 73 name pairs, with four comparisons per pair. This test followed a search over formats on other names. [Prediction written before the new names were scored](kk-contrast/COLON.md) · [Recorded counts and intervals](kk-contrast/results/colon.tsv)
 
